@@ -135,6 +135,9 @@ type Triangle struct {
 	H float64
 }
 ```
+* 如果把T类型的实例赋值给接口变量，那么将拷贝该实例的数据结构到接口变量中。
+* 如果把*T类型的实例指针赋值给接口变量，那么仅拷贝指针值到接口变量中。
+* 如果将一个接口变量赋值给另一个接口变量，两个接口变量将会引用同一个实例。
 ```
 func main() {
 	var s Shape
@@ -171,5 +174,25 @@ func main() {
 
 ```
 
+```
+var s Shape
+    var s2 Shape
+    
+    c := Circle{10}
+    s = c							// 此时将复制整个Circle实例到s中，s中存放的是c的一个副本
+    s2 = s							// s2与s引用的是同一个Circle实例
+    c.R = 50
+    fmt.Println(c)					// 输出：{50}
+    fmt.Println(s)					// 输出：{10}
+    fmt.Println(s2)					// 输出：{10}
+    
+    c = Circle{10}
+    s = &c							// 此时将复制一个*Circle指针到s中，s中存放的是一个指向c的指针
+    s2 = s							// s2中的指针值也会指向c
+    c.R = 50
+    fmt.Println(c)					// 输出：{50}
+    fmt.Println(s)					// 输出：&{50}
+    fmt.Println(s2)					// 输出：&{50}
+```
 
 
