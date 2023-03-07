@@ -323,3 +323,40 @@ cbs := Student{Name: "咖啡色的羊驼"}
 	fmt.Println(name)           //咖啡色的羊驼
 
 ```
+# 接口拓展
+## 接口实现多态
+可以利用接口实现多态
+```
+import "fmt"
+
+type Conn interface {
+	Eat()
+}
+
+type cat struct {
+	name string
+}
+
+func (a cat) Eat() {
+	fmt.Println(a.name, "我吃猫粮")
+}
+
+type lion struct {
+	name string
+}
+
+func (a lion) Eat() {
+	fmt.Println(a.name, "我吃羚羊")
+}
+func show(conn Conn) {     //多态函数实现
+	conn.Eat()
+	return
+}
+func main() {
+	c := cat{"miao"}   //miao 我吃猫粮
+	show(c)
+	l := lion{"lion"}   //lion 我吃羚羊
+	show(l)
+}
+
+```
