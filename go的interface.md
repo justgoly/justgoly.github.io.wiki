@@ -215,13 +215,17 @@ s.GetArea()
 接口的零就是把它的动态类型和值都设置为nil。一个接口值是否是nil取决于它的动态类型，动态类型为nil，接口值为nil.
 可以用w==nil或者w！=nil来检测一个接口是否为nil。调用一个nil接口的任何方法都会导致崩溃。
 下面是一个nil接口值
+
 ![image](https://user-images.githubusercontent.com/114210154/223467237-afbb4a49-d8ff-4e6d-9480-d120487950b4.png)
 
 当把一个Circle实例赋值给接口变量时，接口值发生的变化如下。
+
 ![image](https://user-images.githubusercontent.com/114210154/223469562-195599e0-a0fe-4e83-af5e-248931812829.png)
+
 接口值的动态类型为Circle类，动态值为一个指向Circle实例的指针
 
 如果赋值的是实例的指针，动态类型变为*Circle类，动态值不发生变化
+
 ![image](https://user-images.githubusercontent.com/114210154/223470702-916c63e6-88e8-468f-b6ab-fb27e60b5b2e.png)
 
 
