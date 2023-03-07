@@ -97,5 +97,79 @@ Go语言对接口实现的规定：
 
 综上所述，当你在类型T中实现一个接口时，最好采取接收者要么全都是T类型，要么全都是*T类型。如果一个接口实现时混合使用两种方式，最终导致的结果就是只有*T类型实现了该接口，T类型没有实现该接口。
 
- 
+ ```
+import "fmt"
+
+type Shape interface {
+	GetArea() float64
+	GetPerimeter() float64
+}
+
+type Circle struct {
+	R float64
+}
+
+func (c Circle) GetArea() float64 {
+	return 3.14 * c.R * c.R
+}
+
+func (c Circle) GetPerimeter() float64 {
+	return 3.14 * 2 * c.R
+}
+
+type Square struct {
+	W float64
+	H float64
+}
+
+func (s *Square) GetArea() float64 {
+	return s.W * s.H
+}
+
+func (s *Square) GetPerimeter() float64 {
+	return 2 * (s.W + s.H)
+}
+
+type Triangle struct {
+	W float64
+	H float64
+}
+```
+```
+func main() {
+	var s Shape
+	fmt.Println(s) // 输出:  <nil>
+
+	s = nil
+	fmt.Println(s) // 输出:  <nil>
+
+	s = Circle{10} // 等号右侧表达式的值是Circle类型，Circle类型实现了Shape接口，因此可以赋值给Shape接口变量
+	fmt.Println(s) // 输出:  {10}
+
+	s = &Circle{10} // 等号右侧表达式的值是*Circle类型，*Circle类型实现了Shape接口，因此可以赋值给Shape接口变量
+	fmt.Println(s)  // 输出:  &{10}
+
+	s = &Square{10, 10} // 等号右侧表达式的值是*Square类型，*Square类型实现了Shape接口，因此可以赋值给Shape接口变量
+	fmt.Println(s)      // 输出:  &{10 10}
+```
+```
+	// s = Square{10, 10}	//编译会报错				
+
+	// 因为等号右侧表达式的值是Square类型，Square类型并没有实现Shape接口（尽管*Square类型实现了Shape）
+```
+![image](https://user-images.githubusercontent.com/114210154/223453379-53eaccc7-c03e-4a16-8194-22a9aaa2a273.png)
+
+```
+	// s = Triangle{10, 10}					// 编译错误。很明显Triangle没有实现Shape接口。
+
+	// 接口变量可以赋值给相同类型的接口变量
+	s = Circle{10}
+	var s2 Shape = s
+	fmt.Println(s2) // 输出：{10}
+}
+
+
+```
+
+
 
