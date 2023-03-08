@@ -363,3 +363,11 @@ func main() {
 }
 
 ```
+
+**接口类型不能作为方法的接受者**
+```
+type I interface{}
+Func (i I)k(){}
+
+```
+会将抛出一个编译期错误 `invalid receiver type I (I is an interface type)`。
