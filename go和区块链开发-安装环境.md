@@ -1,0 +1,90 @@
+# Geth
+Geth是Go Ethereum开源项目的简称，它是使用Go语言编写且实现了Ethereum（以太坊）协议的客户端软件，也是目前用户最多，使用最广泛的客户端。
+Geth的作用：Geth是以太坊协议的具体落地实现，通过Geth，你可以实现以太坊的各种功能,如账户的新建编辑删除，开启挖矿，ether币的转移，[智能合约]的部署和执行等等
+# Geth安装
+## 1.下载安装
+windows进入官网直接下载，官网：https://geth.ethereum.org/
+建议下载Geth&Tools。直接下载exe，windows不相信它。
+![image](https://user-images.githubusercontent.com/114210154/224541945-f8026f3b-a22a-4c26-bc76-1bcb3273e5ed.png)
+
+![image](https://user-images.githubusercontent.com/114210154/224541507-97b85ddd-bbb4-4e25-805d-4cea0f17fa8a.png)
+
+建议下载1.11之前的版本比如1.10，因为在geth的1.11.*版本上，它删除了个人API；无法执行personal相关的命令
+会报出“ReferenceError:personal is not defined”等错误
+如下：
+
+![image](https://user-images.githubusercontent.com/114210154/224541839-abc75c87-3415-49dc-a858-a26c24617657.png)
+
+## 2.配置环境变量
+![image](https://user-images.githubusercontent.com/114210154/224542118-4e6c68f0-2a1c-4b10-bba6-f5c5d8d953aa.png)
+
+启动cmd检测是否安装成功
+`
+geth version
+`
+![image](https://user-images.githubusercontent.com/114210154/224542202-dab053b3-88ba-403e-ae38-44c3d84afae5.png)
+
+## 3.搭建Geth私有链
+###1.创建创世块文件
+新建genesis.json文件，放在所安装geth的根目录下
+```
+{
+  "config": {
+    "chainId": 18,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "ethash": {}
+  },
+  "nonce": "0x0",
+  "timestamp": "0x5ddf8f3e",
+  "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "gasLimit": "0x47b760",
+  "difficulty": "0x00002",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "alloc": { },
+  "number": "0x0",
+  "gasUsed": "0x0",
+  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+}
+```
+## 2.初始化创世块
+要创建使用此创世块的区块链节点，首先使用geth init导入并设置新链的规范创世块。这需要将路径genesis.json作为参数传递。在命令行输入以下任意一个命令执行，当log信息中显示了Successfully wrote genesis state，说明geth初始化完成。
+如果用cmd直接输入命令会报错
+
+![image](https://user-images.githubusercontent.com/114210154/224542720-38f510c6-0699-42c7-a519-0b2ea5a8d7b1.png)
+
+换到geth所在文件夹后输入还是会报错
+
+![image](https://user-images.githubusercontent.com/114210154/224542696-0af2625b-1288-4b5e-a4ea-5c58afd9a6d1.png)
+
+所以建议以管理员身份运行Windows PowerShell，右键点击开始
+
+![image](https://user-images.githubusercontent.com/114210154/224542958-f766da2c-9ad2-423d-b48f-23f8038172cc.png)
+
+![image](https://user-images.githubusercontent.com/114210154/224543304-4108f8c0-8584-41a3-bd95-5de88ff01f8f.png)
+## 3.启动私有节点
+初始化完成后，创世区块已经产生，启动私有节点就可以对其进行操作。当界面显示Welcome to the Geth JavaScript console!就成功进入了。
+`
+geth --datadir "data" --networkid 18 --port 30303 --http --http.api "eth,net,web3,miner,admin" --http.addr "localhost" --http.port 8546 console --nodiscover 2>data.log
+`
+* --networkid后面跟数字，表示指定这个私有链的网络id。以太坊公网的网络id是1，为了不与公有链网络冲突，运行私有链节点的时候要指定自己的网络id并且不能为1；
+* networkid与chainid一致
+* --nodiscover是让控制台启动以后不去同步节点；
+* --2>data.log就是将日志信息输出到当前目录下的data.log的文件里；
+
+
+
+`
+geth init --datadir xxx genesis.json   //"xxx"是指定数据存放的目录，例如data
+geth init --datadir data genesis.json
+`
+
+
