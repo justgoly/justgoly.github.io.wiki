@@ -57,6 +57,11 @@ geth version
 ```
 ## 2.初始化创世块
 要创建使用此创世块的区块链节点，首先使用geth init导入并设置新链的规范创世块。这需要将路径genesis.json作为参数传递。在命令行输入以下任意一个命令执行，当log信息中显示了Successfully wrote genesis state，说明geth初始化完成。
+
+`
+geth init --datadir xxx genesis.json   //"xxx"是指定数据存放的目录，例如data
+geth init --datadir data genesis.json
+`
 如果用cmd直接输入命令会报错
 
 ![image](https://user-images.githubusercontent.com/114210154/224542720-38f510c6-0699-42c7-a519-0b2ea5a8d7b1.png)
@@ -81,12 +86,6 @@ geth --datadir "data" --networkid 18 --port 30303 --http --http.api "eth,net,web
 * --nodiscover是让控制台启动以后不去同步节点；
 * --2>data.log就是将日志信息输出到当前目录下的data.log的文件里；
 
-
-
-`
-geth init --datadir xxx genesis.json   //"xxx"是指定数据存放的目录，例如data
-geth init --datadir data genesis.json
-`
 
 ## 4.账户交易
 ### 1.创建账户
