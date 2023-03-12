@@ -72,6 +72,7 @@ geth version
 ![image](https://user-images.githubusercontent.com/114210154/224543304-4108f8c0-8584-41a3-bd95-5de88ff01f8f.png)
 ## 3.启动私有节点
 初始化完成后，创世区块已经产生，启动私有节点就可以对其进行操作。当界面显示Welcome to the Geth JavaScript console!就成功进入了。
+
 `
 geth --datadir "data" --networkid 18 --port 30303 --http --http.api "eth,net,web3,miner,admin" --http.addr "localhost" --http.port 8546 console --nodiscover 2>data.log
 `
@@ -87,4 +88,32 @@ geth init --datadir xxx genesis.json   //"xxx"是指定数据存放的目录，�
 geth init --datadir data genesis.json
 `
 
+## 4.账户交易
+### 1.创建账户
+使用personal对象，在客户端创建一个账户
 
+`
+personal.newAccount("xxx")    //新建账户
+eth.accounts    //查询当前节点下所有账户
+`
+
+![image](https://user-images.githubusercontent.com/114210154/224544026-29a98e49-063c-43f9-8b57-d5563c017528.png)
+
+### 2.挖矿操作
+输入以下命令进行挖矿操作。start中的参数X代表用于挖矿的线程数量，空值默认为全部。该命令将自动执行挖矿程序。
+
+`
+开始挖矿：miner.start()或者miner.start（X）
+确认挖矿状态：eth.mining
+停止挖矿：miner.stop()
+设置挖矿账户miner.setEtherbase(account[?])
+`
+
+![image](https://user-images.githubusercontent.com/114210154/224544270-5eadfa06-37b1-4fa2-846a-0e680fc656c6.png)
+
+### 3.查看区块和奖励
+`
+eth.getBalance(eth.accounts[0])//这里的accounts[]指定查询余额的账户
+`
+
+![image](https://user-images.githubusercontent.com/114210154/224544413-8d266fb7-f04e-4b73-9ab2-06341581e257.png)
