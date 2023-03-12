@@ -62,6 +62,7 @@ geth version
 geth init --datadir xxx genesis.json   //"xxx"是指定数据存放的目录，例如data
 geth init --datadir data genesis.json
 `
+
 如果用cmd直接输入命令会报错
 
 ![image](https://user-images.githubusercontent.com/114210154/224542720-38f510c6-0699-42c7-a519-0b2ea5a8d7b1.png)
