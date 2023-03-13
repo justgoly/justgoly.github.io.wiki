@@ -136,10 +136,11 @@ eth.getBalance(eth.accounts[0])//这里的accounts[]指定查询余额的账户
 
 ## 三，将Geth上的本地账号导入到MateMask上
 1.首先按照之前的方法，启动私链进入控制台
-`
-personal.accounts  //获取本地账户，如果没有就按前面的方法创建
 
 `
+personal.accounts  //获取本地账户，如果没有就按前面的方法创建
+`
+
 2.进入MateMask中，点击头像--》点击导入账户
 
 ![image](https://user-images.githubusercontent.com/114210154/224770596-2aef1ca7-9bd8-4278-9ab6-166387722693.png)
@@ -151,12 +152,15 @@ personal.accounts  //获取本地账户，如果没有就按前面的方法创�
 ![image](https://user-images.githubusercontent.com/114210154/224773139-6515156b-731a-410d-9318-7d6a9caee3f3.png)
 
 完成上述步骤，还不能部署合约
+
 4.解锁账户，部署合约
 
 导入账户后首先要解锁账户
+
 `
 personal.unlockAccount()  //解锁账户
 `
+
 使用新版的Geth调用上述命令时会报：GoError: Error: account unlock with HTTP access is forbidden at web3.js:6347:37(47)
 
 ![image](https://user-images.githubusercontent.com/114210154/224774441-b6e305d3-8253-4b04-aee6-f4e285458a06.png)
@@ -170,11 +174,15 @@ geth --datadir "data" --networkid 18 --port 30303 --http --http.api "eth,net,web
 
 ![image](https://user-images.githubusercontent.com/114210154/224775281-8ca0288a-2f71-4ed1-82b3-6fcabc784299.png)
 
+
 如此就算成功，然后就可以开始部署智慧合约了！
+
 **最后，区块链内的每次合约执行都是一个交易，这个交易需要挖矿才能打包到区块中，打包区块中代表交易执行成功**
+
 `
 miner.start(1)  //使用一个线程挖矿
 `
+
 开始挖矿后一段时间后，合约就能被部署到私链上
 
 ![image](https://user-images.githubusercontent.com/114210154/224777538-7efdb5da-c265-4a6c-bdc4-4d518aa26d52.png)
