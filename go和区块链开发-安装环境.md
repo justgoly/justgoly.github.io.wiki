@@ -128,11 +128,26 @@ eth.getBalance(eth.accounts[0])//这里的accounts[]指定查询余额的账户
 
 ![image](https://user-images.githubusercontent.com/114210154/224764636-b757a60d-2b6d-49b3-968a-9ca6b84a5762.png)
 
-建议通过MateMask连接Geth的私链
+**建议通过MateMask连接Geth的私链**
 ## 二，在MateMask上创建本地网络
 ![0V_S D5B}XRWEG0I$U1VJ{G](https://user-images.githubusercontent.com/114210154/224768988-dfdc0b3b-85cc-44b3-9468-496c42022827.png)
 
 ![76}@7FC6Z6KAFKLK {O~G_D](https://user-images.githubusercontent.com/114210154/224769032-e93649ec-d1fb-4204-87a9-e2415b9c5f46.png)
+
+## 三，将Geth上的本地账号导入到MateMask上
+1.首先按照之前的方法，启动私链进入控制台
+`
+personal.accounts  //获取本地账户，如果没有就按前面的方法创建
+
+`
+2.进入MateMask中，点击头像--》点击导入账户
+
+![image](https://user-images.githubusercontent.com/114210154/224770596-2aef1ca7-9bd8-4278-9ab6-166387722693.png)
+
+3.选择json文件导入，然后选择geth所在文件的data文件的keystore的账号文件，输入账号密码即可，等待一段时间后即可导入。
+
+![image](https://user-images.githubusercontent.com/114210154/224772063-6c879d38-10c8-444e-8102-5bb7dd585169.png)
+
 
 
 
