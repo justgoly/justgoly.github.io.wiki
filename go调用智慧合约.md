@@ -32,7 +32,7 @@ go.mod会自动下载依赖文件（如果没有开启go.mod记得开启）
 go get -u github.com/ethereum/go-ethereum
 ```
 
-##开始调用智慧合约
+## 2.开始调用智慧合约
 
 万事具备，就可以开始调用智慧合约了
 
