@@ -25,5 +25,66 @@ abigen --abi xx.abi --pkg packagename --type structname --out xx.go*
 * -- type合约结构体的名称
 * -- out指定输出go文件名称
 
+3.导入go-ethereum包
+go.mod会自动下载依赖文件（如果没有开启go.mod记得开启）
+在控制台输入下面代码
+```
+go get -u github.com/ethereum/go-ethereum
+```
 
+##开始调用智慧合约
 
+万事具备，就可以开始调用智慧合约了
+1.首先运行私链，用前面提到的方式，将智慧合约部署到私链上。
+2.获取智慧合约的地址
+
+![image](https://user-images.githubusercontent.com/114210154/224976848-3a14ffa2-4f9e-4b92-bd28-aa271f5814a4.png)
+
+3.在abi转go的文件夹下，建go文件运行相关代码
+```
+
+package main
+
+import (
+	"fmt"
+	"log"
+
+	"github.com/ethereum/go-ethereum/common"
+	"github.com/ethereum/go-ethereum/ethclient"
+)
+
+func main() {
+
+	conn, err := ethclient.Dial("http://localhost:8545")
+	if err != nil {
+		log.Fatalf("Failed to connect!")
+	}
+	defer conn.Close()
+	demoins, err := NewCalldemo(common.HexToAddress("0x6167AF9DCBEc14Ca01E34a0325788caBEeDB3aA0"), conn)  //里面的参数为合约地址
+	if err != nil {
+		log.Fatalf("Failed to NewCalldemo:%v", err)
+	}
+	val, _ := demoins.Geta(nil)
+	fmt.Println(val)
+}
+```
+
+下面是配套的智慧合约
+```
+//SPDX-License-Identifier:MIT
+pragma solidity 0.8.7;
+contract GoTest{
+uint256 public a;
+function store(uint256 b) public{
+    a=b;
+}
+function geta() public view returns(uint256){
+return a;
+
+}
+}
+```
+**两个main包的go文件放在一起无法调用相互的方法，运行时得run两个go文件如`go run test.go Gotest.go` **
+不这样会报undefined的错误
+
+![image](https://user-images.githubusercontent.com/114210154/224980734-c89e82f2-8762-40c4-a185-2f23926d254e.png)
