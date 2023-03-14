@@ -35,7 +35,9 @@ go get -u github.com/ethereum/go-ethereum
 ##开始调用智慧合约
 
 万事具备，就可以开始调用智慧合约了
+
 1.首先运行私链，用前面提到的方式，将智慧合约部署到私链上。
+
 2.获取智慧合约的地址
 
 ![image](https://user-images.githubusercontent.com/114210154/224976848-3a14ffa2-4f9e-4b92-bd28-aa271f5814a4.png)
@@ -84,7 +86,8 @@ return a;
 }
 }
 ```
-**两个main包的go文件放在一起无法调用相互的方法，运行时得run两个go文件如`go run test.go Gotest.go` **
+**两个main包的go文件放在一起无法调用相互的方法，运行时得run两个go文件如`go run test.go Gotest.go`**
+
 不这样会报undefined的错误
 
 ![image](https://user-images.githubusercontent.com/114210154/224980734-c89e82f2-8762-40c4-a185-2f23926d254e.png)
