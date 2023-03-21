@@ -12,13 +12,13 @@
 ## 导入其他源文件
 ### 语法和语义
 Solidity支持导入语句，以帮助模块化与JavaScript中类似的代码（从ES6开始）。但是，solidity不支持 [default export]
-1.通过文件夹相对位置进行导入
-```import "./xxx.sol"```
-2.通过源文件网址导入网上的合约
-```import "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";```
-3.通过npm的目录导入
-```import '@openzeppelin/contracts/access/xxx.sol'```
-4.通过全局符号导入特定的合约
-```import {xx}"./xxx.sol"   //也可对合约进行重命名和导入多个合约如： import {xx as xxx, xx}"./xxx.sol"```
+* 1.通过文件夹相对位置进行导入
+* ```import "./xxx.sol"```
+* 2.通过源文件网址导入网上的合约
+* ```import "@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol";```
+* 3.通过npm的目录导入
+* ```import '@openzeppelin/contracts/access/xxx.sol'```
+* 4.通过全局符号导入特定的合约
+* ```import {xx}"./xxx.sol"   //也可对合约进行重命名和导入多个合约如： import {xx as xxx, xx}"./xxx.sol"```
 
 有时候编译器要求我们显式地声明到底是值传递（memory）还是引用传递（storage）。函数的参数及返回值都是memory类型传递，函数体内部根据需要可以使用storage传递或memory传递
